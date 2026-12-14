@@ -1,0 +1,24 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"></head><body>
+<div class="page">
+<h1>Course Notes: Kalman Filter Basics</h1>
+<p>These notes introduce the linear Kalman filter for students who know basic probability and matrix algebra. The filter estimates the hidden state of a system from noisy measurements, and it is optimal in the mean squared error sense when the system is linear and the noise is Gaussian.</p>
+<h2>1. The state-space model</h2>
+<p>The state evolves as x_k = F x_(k-1) + B u_k + w_k, where F is the state transition matrix, B maps the control input u_k into the state, and w_k is process noise with covariance Q. The measurement is z_k = H x_k + v_k, where H is the observation matrix and v_k is measurement noise with covariance R. Both noise terms are assumed to be zero-mean, white and independent of each other.</p>
+<p>For a car moving along a straight line, a common choice is a state with two entries, position and velocity. With a time step dt, the transition matrix is F = [[1, dt], [0, 1]], which is called the constant velocity model. If only the position is measured, H = [1, 0].</p>
+</div>
+<div class="page">
+<h2>2. The two steps</h2>
+<p>Each cycle of the filter has a predict step and an update step. The predict step moves the estimate forward in time: x_pred = F x + B u, and P_pred = F P F^T + Q, where P is the covariance of the estimation error.</p>
+<p>The update step corrects the prediction with the new measurement. First compute the innovation y = z - H x_pred, which is the difference between what was measured and what was expected. Its covariance is S = H P_pred H^T + R. The Kalman gain is K = P_pred H^T S^(-1). The new estimate is x = x_pred + K y and the new covariance is P = (I - K H) P_pred.</p>
+<p>The Kalman gain decides how much the filter trusts the measurement compared with its own prediction. When R is large compared with P_pred, the gain is small and the filter mostly keeps its prediction. When R is small, the gain is close to its maximum and the estimate follows the measurements closely.</p>
+</div>
+<div class="page">
+<h2>3. Tuning Q and R</h2>
+<p>R usually comes from the sensor data sheet or from the variance of readings taken while the system is still. Q is harder to know and is often tuned by hand. A Q that is too small makes the filter slow to react to real changes, which is called lag. A Q that is too large makes the estimate noisy, almost as noisy as the raw measurements.</p>
+<p>A practical check is the normalised innovation squared, y^T S^(-1) y. When the filter is well tuned, its average over many steps is close to the number of measured values, which is 1 for a position-only sensor.</p>
+<h2>4. When the model is not linear</h2>
+<p>For nonlinear systems the extended Kalman filter (EKF) linearises the model around the current estimate using Jacobian matrices. The unscented Kalman filter (UKF) instead passes a small set of sigma points through the nonlinear functions and usually handles strong nonlinearity better than the EKF, at a similar computational cost.</p>
+<h2>5. Exercise</h2>
+<p>Simulate a car with constant velocity 2 m/s, a position sensor with a standard deviation of 3 m, and dt = 0.1 s. Run the filter for 200 steps and plot the true position, the measurements and the estimate. Then repeat with Q ten times larger and describe the difference.</p>
+</div>
+</body></html>

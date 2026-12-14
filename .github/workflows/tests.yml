@@ -1,0 +1,22 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install -r requirements.txt
+      - name: Run tests
+        run: python -m pytest -q tests
+      - name: Evaluation dry run with the stand-in model
+        env:
+          DOCCHAT_DEMO: "1"
+        run: python evaluate.py --retrieval-only

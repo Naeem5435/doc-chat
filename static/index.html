@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocChat</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script>
+  // set the theme before first paint
+  const t = localStorage.getItem("docchat-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = t;
+</script>
+</head>
+<body>
+<div class="app" id="app">
+  <script>if (innerWidth <= 900) document.getElementById("app").classList.add("side-closed");</script>
+  <aside class="sidebar" id="sidebar" aria-label="Conversations">
+    <div class="side-top">
+      <div class="brand"><img src="/static/icon.svg" alt="" width="26" height="26"><span>DocChat</span></div>
+      <button class="icon-btn" id="close-sidebar" title="Close sidebar" aria-label="Close sidebar"></button>
+    </div>
+    <button class="new-chat" id="new-chat"><span class="i-plus"></span>New chat <kbd>Ctrl Shift O</kbd></button>
+    <label class="search"><span class="i-search"></span><input id="search" type="search" placeholder="Search chats" autocomplete="off"></label>
+    <nav class="conv-list" id="conv-list"></nav>
+    <div class="side-foot">
+      <button class="foot-btn" id="open-docs"><span class="i-doc"></span>Documents <span class="count" id="doc-count">0</span></button>
+      <button class="foot-btn" id="open-settings"><span class="i-gear"></span>Settings</button>
+      <button class="foot-btn" id="toggle-theme"><span class="i-theme"></span><span id="theme-label">Dark mode</span></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="open-sidebar" title="Open sidebar" aria-label="Open sidebar"></button>
+      <div class="model-pick">
+        <select id="model" aria-label="Model"></select>
+      </div>
+      <button class="pill" id="docs-toggle" aria-pressed="true" title="Answer from your documents"></button>
+      <div class="spacer"></div>
+      <button class="icon-btn" id="export" title="Export chat as Markdown" aria-label="Export chat"></button>
+    </header>
+
+    <div class="banner" id="banner" hidden></div>
+
+    <section class="thread" id="thread" aria-live="polite"></section>
+    <button class="to-bottom" id="to-bottom" hidden aria-label="Scroll to latest"></button>
+
+    <form class="composer" id="composer">
+      <div class="attach-row" id="attach-row" hidden></div>
+      <div class="box">
+        <button type="button" class="icon-btn" id="attach" title="Add documents or images" aria-label="Attach"></button>
+        <textarea id="input" rows="1" placeholder="Message DocChat" aria-label="Message"></textarea>
+        <button type="submit" class="send" id="send" title="Send (Enter)" aria-label="Send"></button>
+      </div>
+      <p class="hint" id="hint">Runs on your computer. Answers can be wrong, so check the sources.</p>
+      <input type="file" id="file-input" multiple hidden accept=".pdf,.docx,.txt,.md,image/*">
+    </form>
+  </main>
+
+  <aside class="drawer" id="drawer" aria-label="Side panel" hidden>
+    <div class="drawer-head">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="sources" id="tab-sources">Sources</button>
+        <button role="tab" data-tab="docs" id="tab-docs">Documents</button>
+      </div>
+      <button class="icon-btn" id="close-drawer" aria-label="Close panel"></button>
+    </div>
+    <div class="drawer-body" id="panel-sources"></div>
+    <div class="drawer-body" id="panel-docs" hidden>
+      <label class="drop" id="drop">
+        <strong>Drop files here</strong> or click to choose
+        <small>PDF, Word, text or Markdown. They stay on this computer.</small>
+        <input type="file" id="doc-input" multiple accept=".pdf,.docx,.txt,.md" hidden>
+      </label>
+      <div class="upload-msg" id="upload-msg"></div>
+      <ul class="doc-list" id="doc-list"></ul>
+    </div>
+  </aside>
+</div>
+
+<div class="drop-overlay" id="drop-overlay" hidden><div>Drop to add documents or images</div></div>
+
+<dialog id="settings">
+  <form method="dialog" class="settings" id="settings-form">
+    <h2>Settings</h2>
+    <label>Default chat model<select name="chat_model" id="set-chat-model"></select></label>
+    <label>Embedding model (for document search)<select name="embed_model" id="set-embed-model"></select>
+      <small>Changing it means re-adding your documents.</small></label>
+    <label>Instructions for the assistant<textarea name="system_prompt" rows="5"></textarea></label>
+    <div class="row">
+      <label>Creativity (temperature) <output id="temp-out"></output><input type="range" name="temperature" min="0" max="1.5" step="0.1"></label>
+      <label>Passages per answer<input type="number" name="top_k" min="1" max="12"></label>
+    </div>
+    <label class="check"><input type="checkbox" name="show_thinking"> Show reasoning for models that think before answering</label>
+    <p class="err" id="settings-err"></p>
+    <div class="actions">
+      <button type="button" class="ghost" id="settings-cancel">Cancel</button>
+      <button type="submit" class="solid" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

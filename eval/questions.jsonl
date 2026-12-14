@@ -1,0 +1,29 @@
+{"q": "What is the rated power of the Falcon FP-200 motor?", "doc": "falcon-fp200-manual.pdf", "page": 1, "keywords": ["2.2"]}
+{"q": "What should the motor circuit breaker be set to for the FP-200?", "doc": "falcon-fp200-manual.pdf", "page": 1, "keywords": ["4.6"]}
+{"q": "Can I use the Falcon pump for sea water?", "doc": "falcon-fp200-manual.pdf", "page": 1, "keywords": ["not"]}
+{"q": "How deep can the pump lift water from below its own level?", "doc": "falcon-fp200-manual.pdf", "page": 2, "keywords": ["7"]}
+{"q": "How do I fix the motor turning in the wrong direction?", "doc": "falcon-fp200-manual.pdf", "page": 2, "keywords": ["swap"]}
+{"q": "How long can the pump run dry before the seal is damaged?", "doc": "falcon-fp200-manual.pdf", "page": 2, "keywords": ["30"]}
+{"q": "How often should the mechanical seal be replaced?", "doc": "falcon-fp200-manual.pdf", "page": 3, "keywords": ["4000"]}
+{"q": "The pump is making a loud rattling noise. What is the likely cause?", "doc": "falcon-fp200-manual.pdf", "page": 3, "keywords": ["cavitation"]}
+{"q": "How long is the FP-200 warranty and what does it not cover?", "doc": "falcon-fp200-manual.pdf", "page": 3, "keywords": ["two", "frost"]}
+{"q": "What are the lab opening hours on Saturday?", "doc": "greenfield-lab-policy.pdf", "page": 1, "keywords": ["9", "14"]}
+{"q": "What score is needed on the safety induction quiz to get card access?", "doc": "greenfield-lab-policy.pdf", "page": 1, "keywords": ["80"]}
+{"q": "Can undergraduates work in the lab after 8 pm?", "doc": "greenfield-lab-policy.pdf", "page": 1, "keywords": ["not"]}
+{"q": "How long can one oscilloscope booking last?", "doc": "greenfield-lab-policy.pdf", "page": 1, "keywords": ["three"]}
+{"q": "Where is leaded solder allowed?", "doc": "greenfield-lab-policy.pdf", "page": 2, "keywords": ["window"]}
+{"q": "What should I do with a swollen lithium battery?", "doc": "greenfield-lab-policy.pdf", "page": 2, "keywords": ["sand"]}
+{"q": "Is PCB etching with ferric chloride allowed in the lab?", "doc": "greenfield-lab-policy.pdf", "page": 2, "keywords": ["chemistry"]}
+{"q": "What number do I call in an emergency in the lab?", "doc": "greenfield-lab-policy.pdf", "page": 3, "keywords": ["4444"]}
+{"q": "What happens after a second breach of the lab policy?", "doc": "greenfield-lab-policy.pdf", "page": 3, "keywords": ["30"]}
+{"q": "What is the transition matrix of the constant velocity model?", "doc": "kalman-filter-notes.pdf", "page": 1, "keywords": ["dt"]}
+{"q": "How is the Kalman gain computed?", "doc": "kalman-filter-notes.pdf", "page": 2, "keywords": ["S"]}
+{"q": "What happens to the Kalman gain when the measurement noise R is large?", "doc": "kalman-filter-notes.pdf", "page": 2, "keywords": ["small"]}
+{"q": "What goes wrong if Q is set too small?", "doc": "kalman-filter-notes.pdf", "page": 3, "keywords": ["lag"]}
+{"q": "How does the unscented Kalman filter differ from the EKF?", "doc": "kalman-filter-notes.pdf", "page": 3, "keywords": ["sigma"]}
+{"q": "What is the capital of Australia?", "not_in_docs": true}
+{"q": "Who manufactures the Falcon FP-200 and where is the company based?", "not_in_docs": true}
+{"q": "How much does the Falcon FP-200 cost?", "not_in_docs": true}
+{"q": "Is there a dress code in the Greenfield lab?", "not_in_docs": true}
+{"q": "What is a particle filter and when should I use one instead of a Kalman filter?", "not_in_docs": true}
+{"q": "What is the Wi-Fi password for room B214?", "not_in_docs": true}
