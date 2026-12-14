@@ -12,6 +12,9 @@ DOC_RULES = f"""When the user's message includes numbered sources:
 - After each sentence that uses a source, cite it like [1] or [2][3].
 - If the sources do not contain the answer, say exactly: {NOT_FOUND} Then, if it helps, say what the documents do cover."""
 
+CITE_REMINDER = ("Answer only from the sources above. After each fact, put the number of the source it came from "
+                 f"in square brackets, like [1]. If the sources don't answer the question, say: {NOT_FOUND}")
+
 
 def history_messages(history: list[dict], budget: int = HISTORY_CHARS) -> list[dict]:
     """The most recent turns that fit in the budget, oldest first. Sources are not resent, only the text."""
@@ -62,7 +65,9 @@ def build_messages(system: str, history: list[dict], question: str, sources: lis
     sys_text = system + ("\n\n" + DOC_RULES if sources is not None else "")
     msgs = [{"role": "system", "content": sys_text}] + history_messages(history)
     if sources:
-        content = f"Sources:\n{sources_block(sources)}\n\nQuestion: {question}"
+        # Small models follow the rules best when they come right after the question,
+        # not only in the system prompt above a long block of sources.
+        content = f"Sources:\n{sources_block(sources)}\n\nQuestion: {question}\n\n{CITE_REMINDER}"
     elif sources is not None:
         content = f"(No passages in the user's documents matched this question.)\n\nQuestion: {question}"
     else:
@@ -77,5 +82,15 @@ def cited_numbers(answer: str, n_sources: int) -> list[int]:
     return sorted({int(x) for x in re.findall(r"\[(\d+)\]", answer) if 1 <= int(x) <= n_sources})
 
 
+_APOS = "['’]?"
+NOT_FOUND_RE = re.compile(
+    rf"\b(?:couldn{_APOS}t|could not|can{_APOS}t|cannot|didn{_APOS}t|did not) find\b"
+    r"|\b(?:not|isn['’]?t|aren['’]?t) (?:mentioned|covered|included|found|given) in (?:the|your)(?: provided)? (?:documents|sources)"
+    r"|\b(?:documents|sources) do(?:n['’]?t| not) (?:mention|cover|contain|say|include)",
+    re.I)
+
+
 def said_not_found(answer: str) -> bool:
-    return NOT_FOUND.lower().rstrip(".") in answer.lower()
+    """True when the answer opens by saying the documents don't hold it. Models word this in many ways,
+    so look for the common forms in the first few sentences instead of one exact phrase."""
+    return bool(NOT_FOUND_RE.search(answer[:300]))

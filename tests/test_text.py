@@ -71,3 +71,18 @@ def test_citations_titles_refusals():
     assert cited_numbers("A [2]. B [1][2]. C [9]", 3) == [1, 2]
     assert clean_title('Title: "Pump speed limits."\nextra') == "Pump speed limits"
     assert said_not_found("Sorry. " + NOT_FOUND)
+
+
+def test_refusal_wordings_from_real_runs():
+    # wordings llama3.2:3b actually used when the documents had no answer
+    assert said_not_found("I couldn't find this information in your documents. The documents cover the manual.")
+    assert said_not_found("I couldn’t find any information about a dress code in the provided documents.")
+    assert said_not_found("The documents do not mention the manufacturer.")
+    assert not said_not_found("The seal should be replaced every 4000 operating hours [1].")
+    assert not said_not_found("Wednesday was the hottest day, at 31 °C.")
+
+
+def test_citation_reminder_comes_after_the_question():
+    src = [{"doc": "a.pdf", "page": 1, "text": "Alpha."}]
+    content = build_messages("SYS", [], "What is alpha?", src)[-1]["content"]
+    assert content.index("Question: What is alpha?") < content.index("square brackets")

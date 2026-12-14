@@ -4,7 +4,9 @@
 
 A private chat assistant that runs on your own computer. It works like the big chat apps: answers stream in as they are written, chats are saved and searchable, and you can stop, edit or regenerate a reply. Add PDFs or Word files and it answers from them, citing the page each fact came from. Nothing is sent to the internet; the language model runs locally through [Ollama](https://ollama.com).
 
-> Status: the app and its 26 tests run, using a stand-in model. Screenshots and results from a run with a real model will go here.
+![An answer from the pump manual, with the cited passage open on the right](docs/screenshots/answer-with-sources.png)
+
+Tested on a laptop with a Ryzen 5 7430U, 8 GB of RAM and no graphics card that Ollama can use. With `llama3.2:3b` it writes about 7 tokens (roughly 5 words) a second, and a document answer takes around 20 seconds. [Results](#results) are below.
 
 ## What it can do
 
@@ -92,7 +94,7 @@ It lists the packages and the models Ollama has, then runs a short embedding tes
 python -m pytest -q tests
 ```
 
-Expected: `26 passed`. The tests use a stand-in model, so they don't need Ollama.
+Expected: `28 passed`. The tests use a stand-in model, so they don't need Ollama.
 
 ### 6. Start the app
 
@@ -168,6 +170,31 @@ Your chats and documents are stored in `data\docchat.db`. Delete that file to st
 
 You can add your own documents and questions in the same format (`eval/questions.jsonl`).
 
+## Results
+
+`llama3.2:3b` for answers and `nomic-embed-text` for search, on the laptop above. The first run showed two problems, which the second run fixed:
+
+| | First run | After fixes |
+|---|---|---|
+| Right page among the 5 passages found | 100% | 100% |
+| Answer contains the expected facts | 100% | 96% |
+| Answer cites the right page | 48% | 74% |
+| Refuses the 6 questions the documents can't answer | 50% | 100% |
+| Median time per answer | 25 s | 22 s |
+
+What changed between the runs:
+
+- In the first run the model often answered correctly but left out the [1]-style citation. The rule to cite was only in the system prompt, above about 1,200 tokens of passages. Repeating it right after the question raised correct citations from 48% to 74%.
+- Two of the three "wrong" answers to unanswerable questions were refusals in different words ("I couldn't find this information in your documents"), which the check missed because it looked for one exact sentence. It now accepts the usual wordings. The third was a real miss (it explained particle filters from its own knowledge), and the stronger prompt fixed that too.
+
+Most of the citations that are still wrong point at a source number that doesn't exist, such as [6] when only five passages were given. That is a limit of a 3-billion-parameter model; a larger model should do better. All three search methods found the right page every time, so these 29 questions are too easy to show the difference between keyword, embedding and hybrid search. A bigger document set would.
+
+Other things checked by hand in the app: a follow-up ("and the motor bearings?") was rewritten into a full question and answered from the right page, and `gemma3:4b` read a bar chart correctly (it found the hottest day, though it got the difference wrong by one degree).
+
+| Code answer, dark mode | Question about an image |
+|---|---|
+| ![](docs/screenshots/code-answer-dark.png) | ![](docs/screenshots/image-question.png) |
+
 ## Layout
 
 ```
@@ -186,7 +213,7 @@ check_setup.py        checks Python, packages and Ollama
 ingest.py             add a whole folder of documents at once
 evaluate.py           the measurement described above
 eval/                 test documents, their HTML sources and the questions
-tests/                26 tests that run without a real model
+tests/                28 tests that run without a real model
 ```
 
 ## License

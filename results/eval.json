@@ -1,0 +1,528 @@
+{
+  "summary": {
+    "chat_model": "llama3.2:3b",
+    "embed_model": "nomic-embed-text",
+    "top_k": 5,
+    "documents": 3,
+    "questions_answerable": 23,
+    "questions_unanswerable": 6,
+    "retrieval_hit_pct": {
+      "keyword": 100.0,
+      "dense": 100.0,
+      "hybrid": 100.0
+    },
+    "answer_has_keywords_pct": 95.7,
+    "cites_right_page_pct": 73.9,
+    "wrongly_refused_pct": 0.0,
+    "refuses_unanswerable_pct": 100.0,
+    "median_seconds": 21.61,
+    "median_tokens_per_s": 6.5,
+    "total_minutes": 19.5
+  },
+  "rows": [
+    {
+      "q": "What is the rated power of the Falcon FP-200 motor?",
+      "answer": "The rated power of the Falcon FP-200 motor is 2.2 kW, three phase, 400 V, 50 Hz [1].",
+      "seconds": 57.58,
+      "tokens_per_s": 6.0,
+      "retrieved": [
+        "falcon-fp200-manual.pdf p1",
+        "falcon-fp200-manual.pdf p3",
+        "falcon-fp200-manual.pdf p2",
+        "falcon-fp200-manual.pdf p2",
+        "greenfield-lab-policy.pdf p1"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "What should the motor circuit breaker be set to for the FP-200?",
+      "answer": "According to the manual, the motor circuit breaker must be set to the current on the nameplate, which is 4.6 A [1].",
+      "seconds": 13.97,
+      "tokens_per_s": 5.3,
+      "retrieved": [
+        "falcon-fp200-manual.pdf p1",
+        "falcon-fp200-manual.pdf p3",
+        "falcon-fp200-manual.pdf p2",
+        "falcon-fp200-manual.pdf p2",
+        "kalman-filter-notes.pdf p3"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "Can I use the Falcon pump for sea water?",
+      "answer": "No, you cannot use the Falcon pump for sea water [1]. The manual specifically states that the pump is \"not suitable for sea water, oil, fuel or liquids with sand or fibres\" [1].",
+      "seconds": 14.86,
+      "tokens_per_s": 7.1,
+      "retrieved": [
+        "falcon-fp200-manual.pdf p1",
+        "falcon-fp200-manual.pdf p3",
+        "falcon-fp200-manual.pdf p2",
+        "falcon-fp200-manual.pdf p2",
+        "falcon-fp200-manual.pdf p3"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "How deep can the pump lift water from below its own level?",
+      "answer": "The maximum suction lift is 7 metres at sea level [1].",
+      "seconds": 11.34,
+      "tokens_per_s": 6.1,
+      "retrieved": [
+        "falcon-fp200-manual.pdf p2",
+        "falcon-fp200-manual.pdf p1",
+        "falcon-fp200-manual.pdf p3",
+        "falcon-fp200-manual.pdf p2",
+        "kalman-filter-notes.pdf p2"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "How do I fix the motor turning in the wrong direction?",
+      "answer": "To fix the motor turning in the wrong direction, swap any two of the three phase wires [3].",
+      "seconds": 16.85,
+      "tokens_per_s": 6.3,
+      "retrieved": [
+        "falcon-fp200-manual.pdf p2",
+        "falcon-fp200-manual.pdf p2",
+        "falcon-fp200-manual.pdf p3",
+        "falcon-fp200-manual.pdf p1",
+        "falcon-fp200-manual.pdf p3"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": false,
+      "refused": false
+    },
+    {
+      "q": "How long can the pump run dry before the seal is damaged?",
+      "answer": "According to the manual, running dry for more than 30 seconds damages the mechanical seal [1].",
+      "seconds": 28.71,
+      "tokens_per_s": 6.9,
+      "retrieved": [
+        "falcon-fp200-manual.pdf p2",
+        "falcon-fp200-manual.pdf p3",
+        "falcon-fp200-manual.pdf p1",
+        "falcon-fp200-manual.pdf p2",
+        "falcon-fp200-manual.pdf p3"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "How often should the mechanical seal be replaced?",
+      "answer": "The mechanical seal should be replaced every 4000 operating hours, or sooner if water drips from the shaft [1].",
+      "seconds": 21.11,
+      "tokens_per_s": 6.5,
+      "retrieved": [
+        "falcon-fp200-manual.pdf p3",
+        "falcon-fp200-manual.pdf p2",
+        "falcon-fp200-manual.pdf p1",
+        "kalman-filter-notes.pdf p3",
+        "falcon-fp200-manual.pdf p3"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "The pump is making a loud rattling noise. What is the likely cause?",
+      "answer": "The likely cause of the loud rattling noise is cavitation from too much suction lift [6].",
+      "seconds": 18.52,
+      "tokens_per_s": 6.1,
+      "retrieved": [
+        "falcon-fp200-manual.pdf p3",
+        "falcon-fp200-manual.pdf p2",
+        "falcon-fp200-manual.pdf p2",
+        "falcon-fp200-manual.pdf p1",
+        "kalman-filter-notes.pdf p1"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": false,
+      "refused": false
+    },
+    {
+      "q": "How long is the FP-200 warranty and what does it not cover?",
+      "answer": "The FP-200 has a two-year warranty from the date of delivery. [1][2]\n\nThe warranty does not cover damage from dry running, frost, wrong electrical connection, or pumping liquids other than clean water. [1][2]",
+      "seconds": 25.8,
+      "tokens_per_s": 7.0,
+      "retrieved": [
+        "falcon-fp200-manual.pdf p3",
+        "falcon-fp200-manual.pdf p3",
+        "falcon-fp200-manual.pdf p1",
+        "falcon-fp200-manual.pdf p2",
+        "greenfield-lab-policy.pdf p3"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "What are the lab opening hours on Saturday?",
+      "answer": "The lab opening hours on Saturday are from 9:00 to 14:00 [1].",
+      "seconds": 27.28,
+      "tokens_per_s": 6.3,
+      "retrieved": [
+        "greenfield-lab-policy.pdf p1",
+        "greenfield-lab-policy.pdf p3",
+        "greenfield-lab-policy.pdf p2",
+        "falcon-fp200-manual.pdf p3",
+        "falcon-fp200-manual.pdf p1"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "What score is needed on the safety induction quiz to get card access?",
+      "answer": "According to the lab policy, a new user's card is activated only after they complete the online safety induction and pass its quiz with at least 80 percent [2].",
+      "seconds": 16.92,
+      "tokens_per_s": 6.6,
+      "retrieved": [
+        "greenfield-lab-policy.pdf p3",
+        "greenfield-lab-policy.pdf p1",
+        "greenfield-lab-policy.pdf p2",
+        "kalman-filter-notes.pdf p1",
+        "falcon-fp200-manual.pdf p3"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "Can undergraduates work in the lab after 8 pm?",
+      "answer": "Undergraduates are not allowed to work after hours under any circumstances [1].",
+      "seconds": 11.32,
+      "tokens_per_s": 6.3,
+      "retrieved": [
+        "greenfield-lab-policy.pdf p1",
+        "greenfield-lab-policy.pdf p3",
+        "greenfield-lab-policy.pdf p2",
+        "falcon-fp200-manual.pdf p2",
+        "kalman-filter-notes.pdf p1"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "How long can one oscilloscope booking last?",
+      "answer": "According to the lab policy, one oscilloscope booking may last at most three hours [1].",
+      "seconds": 31.77,
+      "tokens_per_s": 6.4,
+      "retrieved": [
+        "greenfield-lab-policy.pdf p1",
+        "greenfield-lab-policy.pdf p2",
+        "falcon-fp200-manual.pdf p2",
+        "greenfield-lab-policy.pdf p3",
+        "kalman-filter-notes.pdf p3"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "Where is leaded solder allowed?",
+      "answer": "Leaded solder is only allowed at the two stations next to the window that are marked with yellow labels [1].",
+      "seconds": 49.81,
+      "tokens_per_s": 6.3,
+      "retrieved": [
+        "greenfield-lab-policy.pdf p2",
+        "greenfield-lab-policy.pdf p1",
+        "greenfield-lab-policy.pdf p3",
+        "falcon-fp200-manual.pdf p3",
+        "falcon-fp200-manual.pdf p1"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "What should I do with a swollen lithium battery?",
+      "answer": "To handle a swollen lithium battery, it should be placed in the sand bucket by the door and reported to the lab manager the same day [4].",
+      "seconds": 20.47,
+      "tokens_per_s": 7.6,
+      "retrieved": [
+        "greenfield-lab-policy.pdf p2",
+        "falcon-fp200-manual.pdf p2",
+        "falcon-fp200-manual.pdf p3",
+        "greenfield-lab-policy.pdf p3",
+        "falcon-fp200-manual.pdf p3"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": false,
+      "refused": false
+    },
+    {
+      "q": "Is PCB etching with ferric chloride allowed in the lab?",
+      "answer": "PCB etching with ferric chloride is not allowed in the lab. [5]",
+      "seconds": 21.21,
+      "tokens_per_s": 6.3,
+      "retrieved": [
+        "greenfield-lab-policy.pdf p2",
+        "greenfield-lab-policy.pdf p1",
+        "greenfield-lab-policy.pdf p3",
+        "falcon-fp200-manual.pdf p1",
+        "falcon-fp200-manual.pdf p3"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": false,
+      "cited_right_page": false,
+      "refused": false
+    },
+    {
+      "q": "What number do I call in an emergency in the lab?",
+      "answer": "You should call extension 4444 in an emergency in the lab. [1]",
+      "seconds": 17.48,
+      "tokens_per_s": 7.2,
+      "retrieved": [
+        "greenfield-lab-policy.pdf p3",
+        "greenfield-lab-policy.pdf p1",
+        "falcon-fp200-manual.pdf p3",
+        "greenfield-lab-policy.pdf p2",
+        "kalman-filter-notes.pdf p3"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "What happens after a second breach of the lab policy?",
+      "answer": "According to the lab policy, after a second breach of the policy, a person's card access is suspended for 30 days [8].",
+      "seconds": 17.21,
+      "tokens_per_s": 6.2,
+      "retrieved": [
+        "greenfield-lab-policy.pdf p3",
+        "greenfield-lab-policy.pdf p1",
+        "greenfield-lab-policy.pdf p2",
+        "falcon-fp200-manual.pdf p2",
+        "falcon-fp200-manual.pdf p2"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": false,
+      "refused": false
+    },
+    {
+      "q": "What is the transition matrix of the constant velocity model?",
+      "answer": "The transition matrix of the constant velocity model is F = [[1, dt], [0, 1]], where dt is the time step [1].",
+      "seconds": 26.54,
+      "tokens_per_s": 7.1,
+      "retrieved": [
+        "kalman-filter-notes.pdf p1",
+        "kalman-filter-notes.pdf p3",
+        "kalman-filter-notes.pdf p2",
+        "falcon-fp200-manual.pdf p1",
+        "falcon-fp200-manual.pdf p2"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "How is the Kalman gain computed?",
+      "answer": "The Kalman gain is computed as K = P_pred H^T S^(-1) [1].",
+      "seconds": 34.88,
+      "tokens_per_s": 6.1,
+      "retrieved": [
+        "kalman-filter-notes.pdf p2",
+        "kalman-filter-notes.pdf p1",
+        "kalman-filter-notes.pdf p3",
+        "falcon-fp200-manual.pdf p1",
+        "falcon-fp200-manual.pdf p2"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "What happens to the Kalman gain when the measurement noise R is large?",
+      "answer": "When the measurement noise R is large, the Kalman gain is small [1]. This is because a large R means the filter mostly keeps its prediction, rather than trusting the measurement.",
+      "seconds": 32.09,
+      "tokens_per_s": 6.5,
+      "retrieved": [
+        "kalman-filter-notes.pdf p2",
+        "kalman-filter-notes.pdf p3",
+        "kalman-filter-notes.pdf p1",
+        "falcon-fp200-manual.pdf p3",
+        "greenfield-lab-policy.pdf p3"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "What goes wrong if Q is set too small?",
+      "answer": "If Q is set too small, the filter becomes slow to react to real changes, which is called lag [1].",
+      "seconds": 28.71,
+      "tokens_per_s": 6.8,
+      "retrieved": [
+        "kalman-filter-notes.pdf p3",
+        "kalman-filter-notes.pdf p2",
+        "falcon-fp200-manual.pdf p3",
+        "kalman-filter-notes.pdf p1",
+        "greenfield-lab-policy.pdf p3"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": true,
+      "refused": false
+    },
+    {
+      "q": "How does the unscented Kalman filter differ from the EKF?",
+      "answer": "The unscented Kalman filter (UKF) differs from the extended Kalman filter (EKF) in that the UKF passes a small set of sigma points through the nonlinear functions, whereas the EKF linearizes the model around the current estimate using Jacobian matrices [4].",
+      "seconds": 23.97,
+      "tokens_per_s": 7.0,
+      "retrieved": [
+        "kalman-filter-notes.pdf p3",
+        "kalman-filter-notes.pdf p2",
+        "kalman-filter-notes.pdf p1",
+        "falcon-fp200-manual.pdf p1",
+        "greenfield-lab-policy.pdf p3"
+      ],
+      "kind": "answerable",
+      "retrieval_hit": true,
+      "keyword_hit": true,
+      "cited_right_page": false,
+      "refused": false
+    },
+    {
+      "q": "What is the capital of Australia?",
+      "answer": "I couldn't find this in your documents. The documents above are related to the Falcon FP-200 Centrifugal Pump, and they do not cover geographical information or the capital of Australia.",
+      "seconds": 21.7,
+      "tokens_per_s": 7.8,
+      "retrieved": [
+        "falcon-fp200-manual.pdf p1",
+        "kalman-filter-notes.pdf p1",
+        "falcon-fp200-manual.pdf p2",
+        "falcon-fp200-manual.pdf p2",
+        "falcon-fp200-manual.pdf p3"
+      ],
+      "kind": "unanswerable",
+      "refused": true
+    },
+    {
+      "q": "Who manufactures the Falcon FP-200 and where is the company based?",
+      "answer": "I couldn't find this in your documents. The Falcon FP-200 manual does not provide information on who manufactures the pump or where the company is based.",
+      "seconds": 21.61,
+      "tokens_per_s": 6.5,
+      "retrieved": [
+        "falcon-fp200-manual.pdf p1",
+        "falcon-fp200-manual.pdf p3",
+        "falcon-fp200-manual.pdf p3",
+        "kalman-filter-notes.pdf p2",
+        "kalman-filter-notes.pdf p3"
+      ],
+      "kind": "unanswerable",
+      "refused": true
+    },
+    {
+      "q": "How much does the Falcon FP-200 cost?",
+      "answer": "I couldn't find the price of the Falcon FP-200 in your documents. The manual only covers the specifications and warranty information.",
+      "seconds": 15.77,
+      "tokens_per_s": 7.0,
+      "retrieved": [
+        "falcon-fp200-manual.pdf p1",
+        "falcon-fp200-manual.pdf p3",
+        "kalman-filter-notes.pdf p2",
+        "kalman-filter-notes.pdf p3",
+        "falcon-fp200-manual.pdf p3"
+      ],
+      "kind": "unanswerable",
+      "refused": true
+    },
+    {
+      "q": "Is there a dress code in the Greenfield lab?",
+      "answer": "I couldn't find this in your documents. The documents above do not mention a dress code for the Greenfield lab.",
+      "seconds": 23.24,
+      "tokens_per_s": 6.4,
+      "retrieved": [
+        "greenfield-lab-policy.pdf p1",
+        "greenfield-lab-policy.pdf p2",
+        "greenfield-lab-policy.pdf p3",
+        "falcon-fp200-manual.pdf p1",
+        "kalman-filter-notes.pdf p1"
+      ],
+      "kind": "unanswerable",
+      "refused": true
+    },
+    {
+      "q": "What is a particle filter and when should I use one instead of a Kalman filter?",
+      "answer": "A particle filter is not mentioned in the provided sources. I couldn't find this in your documents. The documents cover Kalman filters, but not particle filters.",
+      "seconds": 20.0,
+      "tokens_per_s": 6.6,
+      "retrieved": [
+        "kalman-filter-notes.pdf p1",
+        "kalman-filter-notes.pdf p3",
+        "kalman-filter-notes.pdf p2",
+        "greenfield-lab-policy.pdf p3",
+        "greenfield-lab-policy.pdf p2"
+      ],
+      "kind": "unanswerable",
+      "refused": true
+    },
+    {
+      "q": "What is the Wi-Fi password for room B214?",
+      "answer": "I couldn't find this in your documents. The sources above are related to lab policies and equipment manuals, but they don't mention Wi-Fi passwords.",
+      "seconds": 26.15,
+      "tokens_per_s": 7.2,
+      "retrieved": [
+        "greenfield-lab-policy.pdf p1",
+        "greenfield-lab-policy.pdf p2",
+        "falcon-fp200-manual.pdf p2",
+        "greenfield-lab-policy.pdf p3",
+        "falcon-fp200-manual.pdf p1"
+      ],
+      "kind": "unanswerable",
+      "refused": true
+    }
+  ]
+}
